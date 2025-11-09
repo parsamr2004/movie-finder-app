@@ -2,11 +2,12 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import Card from "../components/Card";
+import type { TMDBDetails } from "./DetailsPage";
 
 function ExplorePage() {
   const params = useParams();
   const [pageNo, setPageNo] = useState(1);
-  const [data, setData] = useState([]);
+  const [data, setData] = useState<TMDBDetails[]>();
   // const [totalPageNo, setTotalPageNo] = useState(0);
 
   const fetchData = async () => {
@@ -18,7 +19,8 @@ function ExplorePage() {
       });
 
       setData((prev) => {
-        return [...prev, ...res.data.results];
+        if (prev) return [...prev, ...res.data.results];
+        else return [...res.data.results];
       });
 
       // setTotalPageNo(res.data.total_pages);
@@ -57,15 +59,17 @@ function ExplorePage() {
             </span>{" "}
             Shows
           </h3>
-          <div className="mt-2 h-1 w-20 bg-gradient-to-r from-red-500 to-orange-400 rounded-full" />
+          <div className="mt-2 h-1 w-20 bg-linear-to-r from-red-500 to-orange-400 rounded-full" />
         </div>
 
         <div className="grid grid-cols-[repeat(auto-fit,230px)] gap-6 justify-center lg:justify-start">
-          {data.map((exploreData) => (
+          {data?.map((exploreData, idx) => (
             <Card
               data={exploreData}
               key={exploreData.id + "exploreSection"}
               media_type={params.explore}
+              trending={false}
+              index={idx}
             />
           ))}
         </div>

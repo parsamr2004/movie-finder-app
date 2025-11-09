@@ -2,8 +2,16 @@ import { useSelector } from "react-redux";
 import type { RootState } from "../store/store";
 import { Link } from "react-router";
 import moment from "moment";
+import type { TMDBDetails } from "../pages/DetailsPage";
 
-const Card = ({ data, trending, index, media_type }) => {
+interface CardProps {
+  data: TMDBDetails;
+  trending: boolean;
+  index: number;
+  media_type: string | undefined;
+}
+
+const Card = ({ data, trending, index, media_type }: CardProps) => {
   const imageURL = useSelector((state: RootState) => state.movie.imageURL);
   const mediaType = data.media_type ?? media_type;
 

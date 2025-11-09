@@ -1,11 +1,13 @@
 import axios from 'axios'
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import Card from '../components/Card'
+import type { TMDBDetails } from './DetailsPage'
 
 const SearchPage = () => {
   const location = useLocation()
-  const [data,setData] = useState([])
+  const [data,setData] = useState<TMDBDetails[]>()
+  console.log("SearchPage", data);
   const [page,setPage] = useState(1)
   const navigate = useNavigate()
 
@@ -19,11 +21,9 @@ const SearchPage = () => {
             page : page
           }
         })
-        setData((preve)=>{
-          return[
-              ...preve,
-              ...response.data.results
-          ]
+        setData((prev)=>{
+          if (prev) return[...prev, ...response.data.results]
+          else return[...response.data.results]
         })
     } catch (error) {
         console.log('error',error)
@@ -81,11 +81,13 @@ const SearchPage = () => {
         </div>
 
         <div className="grid grid-cols-[repeat(auto-fit,230px)] gap-6 justify-center lg:justify-start">
-          {data.map((searchData,index)=>(
+          {data?.map((searchData, idx)=>(
             <Card
               data={searchData}
               key={searchData.id+"search"}
               media_type={searchData.media_type}
+              trending={false}
+              index={idx}
             />
           ))}
         </div>
