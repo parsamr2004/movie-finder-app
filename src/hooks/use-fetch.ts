@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import type { TMDBDetails } from "../pages/DetailsPage";
 
 const useFetch = (endpoint: string) => {
-  const [data, setData] = useState<TMDBDetails[]>(undefined);
+  const [data, setData] = useState<TMDBDetails[]>();
   // console.log("useFetch", data);
   const [loading, setLoading] = useState(false);
 
