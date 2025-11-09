@@ -304,7 +304,7 @@ const DetailsPage = () => {
               <div className="h-80 w-60 rounded-xl bg-neutral-800/70 ring-1 ring-white/10" />
             )}
             <button
-              onClick={() => handlePlayVideo(data)}
+              onClick={() => data?handlePlayVideo(data):true}
               className="mt-4 w-full rounded-full bg-linear-to-r from-red-600 to-orange-500 px-5 py-2 text-center text-sm font-semibold text-white shadow transition hover:brightness-110 active:scale-95"
             >
               Play Now

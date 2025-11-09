@@ -21,7 +21,7 @@ import type { TMDBDetails } from "../pages/DetailsPage";
 // }
 
 interface HorizontalScollCardProps {
-  data: TMDBDetails[];
+  data: TMDBDetails[] | undefined;
   heading: string;
   trending: boolean;
   media_type: string | undefined;
